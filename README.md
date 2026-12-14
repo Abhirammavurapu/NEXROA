@@ -35,10 +35,9 @@ Images are limited to JPEG, PNG, WebP, or GIF files up to 5 MB. Audio/video call
 
 The client and API are deployed separately: Vercel hosts the Vite client, and Render hosts the Express/Socket.IO API. MongoDB Atlas, SMTP, and Cloudinary credentials must be configured in the hosting dashboards; do not commit secrets.
 
-1. In Render, create a new Blueprint from this GitHub repository and deploy `render.yaml`. Set `MONGO_URI`, `EMAIL_USER`, `EMAIL_PASS`, and `EMAIL_FROM` when prompted. Add the Cloudinary credentials to enable image uploads.
-2. Copy the Render service's public URL. Set its `CLIENT_URL` environment variable to the Vercel client URL once that URL is assigned, then redeploy the Render service.
-3. In Vercel, import the same repository and set the project root directory to `client`. Use `npm run build` as the build command and `dist` as the output directory.
-4. In Vercel project environment variables, set `VITE_API_URL` to the Render service URL followed by `/api` (for example, `https://nexora-api.onrender.com/api`), then deploy or redeploy the client.
+1. In Vercel, import this repository and set the project root directory to `client`. Use `npm run build` as the build command and `dist` as the output directory. Deploy once to obtain the client URL; the app will not connect to its API yet.
+2. In Render, create a new Blueprint from this repository and deploy `render.yaml`. Set `MONGO_URI`, `CLIENT_URL` (the Vercel URL), `EMAIL_USER`, `EMAIL_PASS`, and `EMAIL_FROM` when prompted. Render generates `JWT_SECRET`. Add the Cloudinary credentials to enable image uploads.
+3. Copy the Render service's public URL. In Vercel project environment variables, set `VITE_API_URL` to that URL followed by `/api` (for example, `https://nexora-api.onrender.com/api`), then redeploy the client.
 
 ## Main folders
 - `client/` — React + Vite interface
