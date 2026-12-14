@@ -31,6 +31,15 @@ npm run dev
 SMTP must be configured for OTP sign-in in every environment. The API does not expose OTPs in responses or in the login screen. After verifying an email, existing users sign in; new users are prompted to create an account with their name.
 Images are limited to JPEG, PNG, WebP, or GIF files up to 5 MB. Audio/video calls use WebRTC; group calls use peer-to-peer mesh and allow up to six participants, including the caller. Missed, declined, cancelled, and completed calls appear in the conversation and the call history. Restrictive networks may require a TURN service.
 
+## Deploy
+
+The client and API are deployed separately: Vercel hosts the Vite client, and Render hosts the Express/Socket.IO API. MongoDB Atlas, SMTP, and Cloudinary credentials must be configured in the hosting dashboards; do not commit secrets.
+
+1. In Render, create a new Blueprint from this GitHub repository and deploy `render.yaml`. Set `MONGO_URI`, `EMAIL_USER`, `EMAIL_PASS`, and `EMAIL_FROM` when prompted. Add the Cloudinary credentials to enable image uploads.
+2. Copy the Render service's public URL. Set its `CLIENT_URL` environment variable to the Vercel client URL once that URL is assigned, then redeploy the Render service.
+3. In Vercel, import the same repository and set the project root directory to `client`. Use `npm run build` as the build command and `dist` as the output directory.
+4. In Vercel project environment variables, set `VITE_API_URL` to the Render service URL followed by `/api` (for example, `https://nexora-api.onrender.com/api`), then deploy or redeploy the client.
+
 ## Main folders
 - `client/` — React + Vite interface
 - `server/src/models/` — Mongoose models
